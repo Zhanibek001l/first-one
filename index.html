@@ -4,43 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Жанибектің сайты</title>
-  <style>
-    body {
-      font-family: -apple-system, Arial, sans-serif;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 0 20px;
-      background: #f6f8fa;
-      color: #222;
-      line-height: 1.6;
-    }
-    h1 { color: #2da44e; }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-    a { color: #0969da; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Сәлем! Мен Жанибекпін 👋</h1>
 
-  <div class="card">
+  <div class="card" style="margin-top:20px">
     <h2>Мен туралы</h2>
     <p>Мен ағылшын тілін үйреніп жүрмін және GitHub-ты енді бастадым.</p>
   </div>
 
   <div class="card">
     <h2>Менің сабақтарым</h2>
-    <ul>
-      <li>Present Simple</li>
-      <li>Present Continuous</li>
-      <li>Present Perfect</li>
-    </ul>
-    <p><a href="https://github.com/Zhanibek001l/first-one">Барлық файлдарды GitHub-та қарау →</a></p>
+    <p class="subtitle">Сабақты ашып, алдымен ережені оқы, сосын тапсырмаларды орындап, жауабыңды тексер.</p>
+    <div class="lesson-grid">
+      <a class="lesson-link" href="present-simple.html">
+        <div class="lesson-num">1</div>
+        <div><strong>Present Simple</strong><span class="sub">Осы шақтың жай түрі</span></div>
+        <span class="progress" data-id="present-simple"></span>
+      </a>
+      <a class="lesson-link" href="present-continuous.html">
+        <div class="lesson-num">2</div>
+        <div><strong>Present Continuous</strong><span class="sub">Осы шақтың созылыңқы түрі</span></div>
+        <span class="progress" data-id="present-continuous"></span>
+      </a>
+      <a class="lesson-link" href="present-perfect.html">
+        <div class="lesson-num">3</div>
+        <div><strong>Present Perfect</strong><span class="sub">Осы шақтың аяқталған түрі</span></div>
+        <span class="progress" data-id="present-perfect"></span>
+      </a>
+      <a class="lesson-link" href="aralas.html">
+        <div class="lesson-num">4</div>
+        <div><strong>Үш шақ аралас</strong><span class="sub">Present Simple, Continuous, Perfect — салыстыру</span></div>
+        <span class="progress" data-id="aralas"></span>
+      </a>
+    </div>
+    <p style="margin-top:18px"><a href="https://github.com/Zhanibek001l/first-one">Барлық файлдарды GitHub-та қарау →</a></p>
   </div>
+
+  <script>
+    document.querySelectorAll('.progress').forEach(function (el) {
+      try {
+        var s = localStorage.getItem('score-' + el.dataset.id);
+        if (s && s.indexOf('0/') !== 0) el.textContent = '✓ ' + s;
+      } catch (e) {}
+    });
+  </script>
 </body>
 </html>
